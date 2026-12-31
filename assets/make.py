@@ -1,11 +1,12 @@
 """Draws the still-life of this profile: hero, agent loop, decay and lift figures. python3 assets/make.py"""
+import json
 import math
 import random
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "game"))
+sys.path.insert(0, str(HERE))
 from draw import THEMES, rect, svg, text, width  # noqa: E402
 
 LAYERS = [("Data", "19M rows, cleaned"), ("Causal inference", "with ads vs without"), ("MMM", "where the next rupee goes"),
@@ -158,7 +159,63 @@ def lift(th, phone=False):
     return svg(W, H, "".join(b), css, "True lift 14 percent, counterfactual estimate 10.6 percent, before versus after 104.4 percent.")
 
 
-for name, fn in dict(hero=hero, loop=loop, decay=decay, lift=lift).items():
+def play(th, phone=False):
+    """A sample round of mohitluthra.com/play that plays itself, then shows its score. The figures come from the real game."""
+    t, g = THEMES[th], json.loads((HERE / "demo.json").read_text())
+    ch, nm = ["tv", "youtube", "search", "creators"], ["TV", "YouTube", "Search", "Creators"]
+    W, H, L, R, top, base = (640, 745, 4, 636, 200, 465) if phone else (1280, 640, 4, 1276, 150, 440)
+    slot, D = (R - L) / 12, 14
+    bw, tile = slot * (.64 if phone else .5), 38 if phone else 50
+    y = lambda v: v / (max(g["best"]) * 1.1) * (base - top)
+    b, css = [], ""
+    big = 40 if phone else 50
+    ask = ["You have ₹12 crore for ads.", "Where does it go?"]
+    if phone:
+        b += [text(2, 50 + i * 50, s, big, t["ink"], 500) for i, s in enumerate(ask)]
+        sy, sx, anchor = 148, 2, "start"
+    else:
+        b += [text(2, 50, " ".join(ask), big, t["ink"], 500)]
+        sy, sx, anchor = 106, 2, "start"
+    at = lambda i: 4 + i * 4.6                                  # percent of the loop when week i lands
+    # while playing: which week; at the end: the score
+    b.append(text(sx, sy, "₹1 crore a week. Twelve taps.", 28, t["soft"], 400, anchor, 'class="ask"'))
+    b.append(text(sx, sy, f"{g['pct']}% of the best possible plan. Can you beat it?", 26 if phone else 28, t["ink"], 500, anchor, 'class="won"'))
+    b.append(f'<path d="M{L} {base + .5}H{R}" stroke="{t["faint"]}" stroke-width="1.5"/>')
+    for i, (k, w) in enumerate(zip(g["plan"], g["weeks"])):
+        cx, yy, seg = L + slot * (i + .5), base, []
+        for c, v in zip(ch, w):
+            h = y(v)
+            if h > 3:
+                seg.append(rect(cx - bw / 2, yy - h + 2, bw, h - 2, t[c], min(4, (h - 2) / 2)))
+            yy -= h
+        b.append(rect(cx - tile / 2 + 1, base + 15, tile - 2, tile - 2, "none", 9, f'stroke="{t["faint"]}" stroke-width="2"'))
+        b.append(f'<g class="b{i}" style="transform-origin:0 {base}px">{"".join(seg)}</g>')
+        b.append(f'<g class="k{i}">' + rect(cx - tile / 2, base + 14, tile, tile, t[ch[k]], 9)
+                 + text(cx, base + 14 + tile * .68, nm[k][0], tile * .5, t["on"], 600, "middle") + "</g>")
+        a = at(i)
+        css += (f".b{i}{{animation:b{i} {D}s cubic-bezier(.2,.9,.25,1) infinite}}@keyframes b{i}{{0%,{a:.1f}%{{transform:scaleY(0)}}{a + 5:.1f}%,97%{{transform:none;opacity:1}}100%{{transform:none;opacity:0}}}}"
+                f".k{i}{{animation:k{i} {D}s infinite}}@keyframes k{i}{{0%,{a:.1f}%{{opacity:0}}{a + 1:.1f}%,97%{{opacity:1}}100%{{opacity:0}}}}")
+    pts = "L".join(f"{L + slot * (i + .5):.1f} {base - y(v):.1f}" for i, v in enumerate(g["best"]))
+    b.append(f'<path class="won" d="M{pts}" fill="none" stroke="{t["ink"]}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/>')
+    css += (f".won{{animation:won {D}s infinite}}@keyframes won{{0%,63%{{opacity:0}}67%,97%{{opacity:1}}100%{{opacity:0}}}}"
+            f".ask{{opacity:0;animation:ask {D}s infinite}}@keyframes ask{{0%,61%{{opacity:1}}64%,98%{{opacity:0}}100%{{opacity:1}}}}")
+    # the button
+    bwid, bh, by = (W - 8, 104, base + 92) if phone else (420, 92, base + 98)
+    bx = 4 if phone else (W - bwid) / 2
+    mid = bx + bwid / 2
+    label = "Play now"
+    lw = width(label, 40, 600)
+    b.append(rect(bx, by, bwid, bh, t["ink"], 20))
+    b.append(f'<path d="M{mid - lw / 2 - 32:.1f} {by + bh / 2 - 17}v34l28 -17z" fill="{t["bg"]}"/>')
+    b.append(text(mid + 20, by + bh / 2 + 14, label, 40, t["bg"], 600, "middle"))
+    if phone:
+        b.append(text(W / 2, by + bh + 46, "30 seconds. No login.", 27, t["soft"], 400, "middle"))
+    else:
+        b.append(text(bx + bwid + 28, by + bh / 2 + 9, "30 seconds. No login.", 26, t["soft"]))
+    return svg(W, H, "".join(b), css, "A marketing budget game that plays itself. Click to play: 30 seconds, no login.")
+
+
+for name, fn in dict(hero=hero, play=play, loop=loop, decay=decay, lift=lift).items():
     for th in THEMES:
         (HERE / f"{name}-{th}.svg").write_text(fn(th), encoding="utf-8")
         (HERE / f"{name}-phone-{th}.svg").write_text(fn(th, True), encoding="utf-8")

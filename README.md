@@ -6,36 +6,11 @@ I'm Mohit, a data scientist at Havas. For five years I have answered one expensi
 
 <br>
 
-## Can you beat my optimiser?
+## Can you spend ₹12 crore better than my model?
 
-You have ₹1 crore a week for 12 weeks. Pick one channel each week. Everyone who visits plays the same round, right here in this README.
+<a href="https://www.mohitluthra.com/play"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/play-phone-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/play-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/play-dark.svg"><img src="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/play-light.svg" alt="You have 12 crore rupees for ads. Where does it go? Click to play: 30 seconds, no login." width="100%"></picture></a>
 
-<!--GAME-->
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/board-r1-w3-phone-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/board-r1-w3-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/board-r1-w3-dark.svg"><img src="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/board-r1-w3-light.svg" alt="Week 4 of 12. Your move. Sold so far: ₹5.0 cr. Against the optimiser: ₹0.7 cr behind." width="100%"></picture>
-
-<p align="center">
-<a href="https://github.com/mohit-luthra/mohit-luthra/issues/new?title=play%3A+tv&amp;body=Press+the+green+button+to+play.+Do+not+change+the+title."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/tv-dark.svg"><img src="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/tv-light.svg" alt="Put this week on TV" width=160></picture></a>
-<a href="https://github.com/mohit-luthra/mohit-luthra/issues/new?title=play%3A+youtube&amp;body=Press+the+green+button+to+play.+Do+not+change+the+title."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/youtube-dark.svg"><img src="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/youtube-light.svg" alt="Put this week on YouTube" width=160></picture></a>
-<a href="https://github.com/mohit-luthra/mohit-luthra/issues/new?title=play%3A+search&amp;body=Press+the+green+button+to+play.+Do+not+change+the+title."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/search-dark.svg"><img src="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/search-light.svg" alt="Put this week on Search" width=160></picture></a>
-<a href="https://github.com/mohit-luthra/mohit-luthra/issues/new?title=play%3A+creators&amp;body=Press+the+green+button+to+play.+Do+not+change+the+title."><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/creators-dark.svg"><img src="https://raw.githubusercontent.com/mohit-luthra/mohit-luthra/main/assets/game/creators-light.svg" alt="Put this week on Creators" width=160></picture></a>
-</p>
-
-Last moves: week 1 TV by [mohit-luthra](https://github.com/mohit-luthra), week 2 Creators by [mohit-luthra](https://github.com/mohit-luthra), week 3 TV by [mohit-luthra](https://github.com/mohit-luthra).
-<!--/GAME-->
-
-Click a channel, then press the green button on the page that opens. A bot plays your move, replies with what it sold, and redraws the board, usually within a minute or two.
-
-<details>
-<summary><b>How to play well</b></summary>
-<br>
-
-- Ads have a memory. TV keeps selling for weeks after you stop. Search is almost gone by next week. That is **adstock**.
-- Every channel has a ceiling. The second crore in a row sells less than the first. That is **saturation**.
-- The optimiser knows the true curves and searches for the best 12-week plan. You cannot see them, just like a real marketing team. You can get ahead of it mid-round, but at week 12 matching it is a perfect score.
-- Random picks land around 83% of its sales. Beating 95% by luck happens about once in 170 tries.
-- The market is simulated, and each round changes it slightly. The maths is about 80 lines of Python: [`game/engine.py`](game/engine.py). The true numbers are in there. Peeking is allowed. It is called prior knowledge.
-
-</details>
+Tap a channel, see what it sells, and get a score after 12 weeks. Everyone gets the same market today, so you can compare. **[Play now](https://www.mohitluthra.com/play)**
 
 <br>
 
