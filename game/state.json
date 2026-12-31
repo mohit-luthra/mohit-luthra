@@ -1,9 +1,22 @@
 {
  "round": 1,
- "moves": [],
- "players": [],
+ "moves": [
+  {
+   "pick": "tv",
+   "by": "mohit-luthra"
+  },
+  {
+   "pick": "creators",
+   "by": "mohit-luthra"
+  }
+ ],
+ "players": [
+  "mohit-luthra"
+ ],
  "history": [],
  "seen": [
-  1
+  1,
+  2,
+  3
  ]
 }
