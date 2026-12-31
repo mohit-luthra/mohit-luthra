@@ -1,1 +1,16 @@
-{"round": 1, "moves": [], "players": [], "history": [], "seen": []}
+{
+ "round": 1,
+ "moves": [
+  {
+   "pick": "tv",
+   "by": "mohit-luthra"
+  }
+ ],
+ "players": [
+  "mohit-luthra"
+ ],
+ "history": [],
+ "seen": [
+  1
+ ]
+}

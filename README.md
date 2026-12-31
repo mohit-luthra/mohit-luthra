@@ -11,7 +11,7 @@ I'm Mohit, a data scientist at Havas. For five years I have answered one expensi
 You have ₹1 crore a week for 12 weeks. Pick one channel each week. Everyone who visits plays the same round, right here in this README.
 
 <!--GAME-->
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/game/board-r1-w0-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/game/board-r1-w0-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/game/board-r1-w0-dark.svg"><img src="assets/game/board-r1-w0-light.svg" alt="Round 1. Nothing spent yet. The first move is yours." width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/game/board-r1-w1-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/game/board-r1-w1-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/game/board-r1-w1-dark.svg"><img src="assets/game/board-r1-w1-light.svg" alt="Week 2 of 12. Your move. Sold so far: ₹0.9 cr. Against the optimiser: ₹0.8 cr behind." width="100%"></picture>
 
 <p align="center">
 <a href="https://github.com/mohit-luthra/mohit-luthra/issues/new?title=play%3A+tv&amp;body=Press+the+green+button+to+play.+Do+not+change+the+title."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/game/tv-dark.svg"><img src="assets/game/tv-light.svg" alt="Put this week on TV" width=160></picture></a>
@@ -19,6 +19,8 @@ You have ₹1 crore a week for 12 weeks. Pick one channel each week. Everyone wh
 <a href="https://github.com/mohit-luthra/mohit-luthra/issues/new?title=play%3A+search&amp;body=Press+the+green+button+to+play.+Do+not+change+the+title."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/game/search-dark.svg"><img src="assets/game/search-light.svg" alt="Put this week on Search" width=160></picture></a>
 <a href="https://github.com/mohit-luthra/mohit-luthra/issues/new?title=play%3A+creators&amp;body=Press+the+green+button+to+play.+Do+not+change+the+title."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/game/creators-dark.svg"><img src="assets/game/creators-light.svg" alt="Put this week on Creators" width=160></picture></a>
 </p>
+
+Last moves: week 1 TV by [mohit-luthra](https://github.com/mohit-luthra).
 <!--/GAME-->
 
 Click a channel, then press the green button on the page that opens. A bot plays your move, replies with what it sold, and redraws the board, usually within a minute or two.
