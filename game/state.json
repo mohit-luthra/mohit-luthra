@@ -8,6 +8,10 @@
   {
    "pick": "creators",
    "by": "mohit-luthra"
+  },
+  {
+   "pick": "tv",
+   "by": "mohit-luthra"
   }
  ],
  "players": [
@@ -17,6 +21,7 @@
  "seen": [
   1,
   2,
-  3
+  3,
+  4
  ]
 }
