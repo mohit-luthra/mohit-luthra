@@ -52,6 +52,7 @@ def move(state: dict, pick: str, by: str) -> str:
 
 
 def pic(name: str, alt: str, phone: bool = True, attrs: str = 'width="100%"') -> str:
+    name = f"https://raw.githubusercontent.com/{REPO}/main/{name}"   # full links also work on the profile page and in the app
     small = (f'<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{name}-phone-dark.svg">'
              f'<source media="(max-width: 600px)" srcset="{name}-phone-light.svg">') if phone else ""
     return (f'<picture>{small}<source media="(prefers-color-scheme: dark)" srcset="{name}-dark.svg">'
